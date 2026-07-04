@@ -1,0 +1,2 @@
+data: '{"model": "depth_anything_v2_small", "frame": 81, "processed": 81, "effective_fps": 2.4025479209386855, "preprocess_ms": 5.913422908633947, "inference_ms": 397.23764290101826, "postprocess_ms": 0.8157661650329828, "total_ms": 403.9668319746852, "compare": {"valid_pixels": 104737, "fit_pixels": 6505, "scale": -0.26935845447608375, "shift": 1.8899600193847237, "mae_m": 0.2613176368100466, "rmse_m": 0.42967642138764944, "abs_rel": 0.32762655431143495}}'
+---

@@ -1,0 +1,34 @@
+[INFO] [launch]: All log files can be found below <local-path>
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: 🚀 Launching as Normal ROS Node
+[INFO] [realsense2_camera_node-1]: process started with pid [1249636]
+[realsense2_camera_node-1] [INFO] [1783158043.786041262] [camera.camera]: RealSense ROS v4.57.7
+[realsense2_camera_node-1] [INFO] [1783158043.786098291] [camera.camera]: Built with LibRealSense v2.57.7
+[realsense2_camera_node-1] [INFO] [1783158043.786106855] [camera.camera]: Running with LibRealSense v2.57.7
+[realsense2_camera_node-1]  04/07 17:40:43,786 ERROR [128541970646720] (context.cpp:41) No valid configuration file found at : <local-path> loading defaults
+[realsense2_camera_node-1] [INFO] [1783158043.799135400] [camera.camera]: Device with serial number <redacted> was found.
+[realsense2_camera_node-1]
+[realsense2_camera_node-1] [INFO] [1783158043.799177006] [camera.camera]: Device with physical ID <device-path> was found.
+[realsense2_camera_node-1] [INFO] [1783158043.799184907] [camera.camera]: Device with name Intel RealSense D435I was found.
+[realsense2_camera_node-1] [INFO] [1783158043.799300497] [camera.camera]: Device with port number 2-1 was found.
+[realsense2_camera_node-1] [INFO] [1783158043.799309422] [camera.camera]: Device USB type: 3.2
+[realsense2_camera_node-1] [INFO] [1783158043.799342329] [camera.camera]: getParameters...
+[realsense2_camera_node-1] [INFO] [1783158043.799680339] [camera.camera]: JSON file is not provided
+[realsense2_camera_node-1] [INFO] [1783158043.799696079] [camera.camera]: Device Name: Intel RealSense D435I
+[realsense2_camera_node-1] [INFO] [1783158043.799705301] [camera.camera]: Device Serial No: <redacted>
+[realsense2_camera_node-1] [INFO] [1783158043.799712842] [camera.camera]: Device physical port: <device-path>
+[realsense2_camera_node-1] [INFO] [1783158043.799722589] [camera.camera]: Device FW version: 5.17.0.10
+[realsense2_camera_node-1] [INFO] [1783158043.799730834] [camera.camera]: Device Product ID: 0x0B3A
+[realsense2_camera_node-1] [INFO] [1783158043.799737947] [camera.camera]: Sync Mode: On
+[realsense2_camera_node-1] [WARN] [1783158043.899365875] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [INFO] [1783158043.899858591] [camera.camera]: Set ROS param depth_module.infra_profile to default: 848x480x30
+[realsense2_camera_node-1] [WARN] [1783158043.904321083] [camera.camera]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [INFO] [1783158043.904802551] [camera.camera]: Set ROS param gyro_fps to default: 200
+[realsense2_camera_node-1] [INFO] [1783158043.904843876] [camera.camera]: Set ROS param accel_fps to default: 100
+[realsense2_camera_node-1] [INFO] [1783158043.907293502] [camera.camera]: Stopping Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1783158043.907434756] [camera.camera]: Stopping Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1783158043.917658664] [camera.camera]: Starting Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1783158043.919751710] [camera.camera]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 480, FPS: 30
+[realsense2_camera_node-1] [INFO] [1783158043.933613278] [camera.camera]: Starting Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1783158043.938520246] [camera.camera]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[realsense2_camera_node-1] [INFO] [1783158043.943874105] [camera.camera]: RealSense Node Is Up!

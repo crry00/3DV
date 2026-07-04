@@ -5,6 +5,9 @@ __pycache__/
 .venv-depth/
 **/.vscode/
 realsense_depth_estimation/models/*.onnx
+realsense_depth_realtime_ros/ros2_ws/build/
+realsense_depth_realtime_ros/ros2_ws/install/
+realsense_depth_realtime_ros/ros2_ws/log/
 realsense_depth_estimation/results/**/*.png
 realsense_depth_estimation/results/**/*.npy
 HBV_CAM/results/**/*.png

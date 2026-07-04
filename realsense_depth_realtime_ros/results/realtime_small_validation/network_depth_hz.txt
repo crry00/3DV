@@ -1,0 +1,7 @@
+WARNING: topic [/mono_depth/network_depth] does not appear to be published yet
+average rate: 1.429
+	min: 0.419s max: 0.847s std dev: 0.19865s window: 3
+average rate: 1.781
+	min: 0.404s max: 0.847s std dev: 0.19733s window: 6
+average rate: 1.526
+	min: 0.404s max: 1.219s std dev: 0.29366s window: 7

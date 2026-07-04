@@ -1,0 +1,44 @@
+[
+  {
+    "model": "depth_anything_v2_small",
+    "path": "/home/robotlab/桌面/3DV/realsense_depth_estimation/models/depth_anything_v2_small.onnx",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "runs": 5,
+    "mean_preprocess_ms": 6.080200150609016,
+    "mean_inference_ms": 366.2331554573029,
+    "mean_postprocess_ms": 0.7642043754458427,
+    "mean_total_ms": 373.0775599833578,
+    "compare": {
+      "valid_pixels": 131165,
+      "fit_pixels": 8148,
+      "scale": -0.27835586005515434,
+      "shift": 1.866060189477656,
+      "mae_m": 0.34070818885909215,
+      "rmse_m": 0.5452355711876404,
+      "abs_rel": 0.4845211399120894
+    }
+  },
+  {
+    "model": "depth_anything_v2_base_q4",
+    "path": "/home/robotlab/桌面/3DV/realsense_depth_estimation/models/depth_anything_v2_base_q4.onnx",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "runs": 5,
+    "mean_preprocess_ms": 5.578442802652717,
+    "mean_inference_ms": 987.481198227033,
+    "mean_postprocess_ms": 0.5420595407485962,
+    "mean_total_ms": 993.6017005704343,
+    "compare": {
+      "valid_pixels": 131165,
+      "fit_pixels": 8148,
+      "scale": -0.1247437096415806,
+      "shift": 1.7445115345259972,
+      "mae_m": 0.3647534484749993,
+      "rmse_m": 0.5677140203423409,
+      "abs_rel": 0.5151604218734976
+    }
+  }
+]

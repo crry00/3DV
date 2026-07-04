@@ -97,6 +97,33 @@
         "HBV_CAM_ROS_SDK/ros2_ws/src/hbv_cam_ros/package.xml",
         "HBV_CAM_ROS_SDK/scripts/calibrate_stereo_from_pairs.py"
       ]
+    },
+    {
+      "task_id": "realsense_depth_realtime_ros",
+      "title": "为 RealSense 单目深度网络实现 ROS 2 实时视频流节点，发布原图、网络估计深度、RealSense 深度并统计推理耗时，支持多个 ONNX 深度模型统一对比",
+      "status": "finished",
+      "priority": "P0",
+      "task_doc": "realsense_depth_realtime_ros/README.md",
+      "acceptance_criteria": [
+        "ROS 2 节点可订阅 RealSense color 与 aligned depth topic，并发布原图、网络相对深度彩色图/float 图和 RealSense depth",
+        "节点每帧打印或发布推理耗时、预处理/后处理耗时、端到端耗时和有效 FPS",
+        "提供默认 YAML、launch、构建命令和实机验证记录",
+        "至少支持 Depth Anything V2 Small ONNX，并提供同接口候选模型下载/benchmark 脚本用于统一对比",
+        "输出开销分析和模型选择建议"
+      ],
+      "current_next_action": "实现 ROS 2 mono_depth_ros 包、默认 YAML、模型注册/下载脚本、实时节点和基准测试脚本；先跑 Depth Anything V2 Small 实时验证。",
+      "blocked_question_count": 0,
+      "created_at": "2026-07-04",
+      "updated_at": "2026-07-04",
+      "finish_evidence": [
+        "realsense_depth_realtime_ros/README.md",
+        "realsense_depth_realtime_ros/results/realtime_small_validation/topics.txt",
+        "realsense_depth_realtime_ros/results/realtime_small_validation/stats_once.yaml",
+        "realsense_depth_realtime_ros/results/realtime_small_validation/mono_depth_launch_summary.txt",
+        "realsense_depth_realtime_ros/results/model_benchmark_small_base_q4.json",
+        "realsense_depth_realtime_ros/ros2_ws/src/mono_depth_ros/package.xml",
+        "realsense_depth_realtime_ros/scripts/benchmark_depth_models.py"
+      ]
     }
   ]
 }

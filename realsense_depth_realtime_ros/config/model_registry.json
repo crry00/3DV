@@ -1,0 +1,25 @@
+{
+  "models": {
+    "depth_anything_v2_small": {
+      "family": "depth_anything_v2",
+      "url": "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx",
+      "path": "realsense_depth_estimation/models/depth_anything_v2_small.onnx",
+      "input_size": 518,
+      "notes": "Depth Anything V2 Small ONNX; already used by the existing single-frame pipeline."
+    },
+    "depth_anything_v2_base": {
+      "family": "depth_anything_v2",
+      "url": "https://huggingface.co/onnx-community/depth-anything-v2-base/resolve/main/onnx/model.onnx",
+      "path": "realsense_depth_estimation/models/depth_anything_v2_base.onnx",
+      "input_size": 518,
+      "notes": "Same ONNX interface as the small model; larger and slower, useful as an accuracy/speed comparison point."
+    },
+    "depth_anything_v2_base_q4": {
+      "family": "depth_anything_v2",
+      "url": "https://huggingface.co/onnx-community/depth-anything-v2-base/resolve/main/onnx/model_q4.onnx",
+      "path": "realsense_depth_estimation/models/depth_anything_v2_base_q4.onnx",
+      "input_size": 518,
+      "notes": "Quantized Base ONNX with the same input/output interface; useful when the full Base download or CPU runtime is too heavy."
+    }
+  }
+}
