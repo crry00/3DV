@@ -20,6 +20,8 @@ python3 tools/projectctl.py status
 python3 tools/projectctl.py sync-index
 ```
 
+`TODO.md` 只显示未完成任务；已完成或已归档任务会从 TODO 视图移除，并保留在 `FINISH.md`。
+
 校验系统数据：
 
 ```bash

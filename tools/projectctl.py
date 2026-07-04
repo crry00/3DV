@@ -181,41 +181,53 @@ def update_blocked_counts(tasks: dict[str, Any], questions: dict[str, Any]) -> N
 
 def render_todo(tasks: dict[str, Any], questions: dict[str, Any]) -> str:
     counts = open_question_counts(questions)
+    active_tasks = [
+        task
+        for task in tasks.get("tasks", [])
+        if task.get("status") not in {"finished", "archived"}
+    ]
     lines = [
         "# TODO",
         "",
-        "> 本文件由 `python3 tools/projectctl.py sync-index` 生成。不要在这里回答问题；远程回答请使用飞书 `Questions` 表，本地兜底用 `python3 tools/projectctl.py answer-local`。",
+        "> 本文件由 `python3 tools/projectctl.py sync-index` 生成，只显示未完成任务。不要在这里回答问题；远程回答请使用飞书 `Questions` 表，本地兜底用 `python3 tools/projectctl.py answer-local`。",
         "",
         "## 任务看板",
         "",
-        "| 任务ID | 状态 | 优先级 | 当前阻塞 | 下一步 | 验收标准 | 任务文档 | 更新时间 |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
-    for task in tasks.get("tasks", []):
-        task_id = task.get("task_id", "")
-        blocked = counts.get(task_id, 0)
-        blocked_text = f"{blocked} 个阻塞问题" if blocked else "-"
-        criteria = task.get("acceptance_criteria", [])
-        if isinstance(criteria, list):
-            criteria_text = "<br>".join(criteria)
-        else:
-            criteria_text = str(criteria)
-        lines.append(
-            "| "
-            + " | ".join(
-                [
-                    escape_cell(task_id),
-                    escape_cell(task.get("status", "")),
-                    escape_cell(task.get("priority", "")),
-                    escape_cell(blocked_text),
-                    escape_cell(task.get("current_next_action", "")),
-                    escape_cell(criteria_text),
-                    escape_cell(link_for(task.get("task_doc", ""))),
-                    escape_cell(task.get("updated_at", "")),
-                ]
-            )
-            + " |"
+    if not active_tasks:
+        lines.append("暂无未完成任务。")
+    else:
+        lines.extend(
+            [
+                "| 任务ID | 状态 | 优先级 | 当前阻塞 | 下一步 | 验收标准 | 任务文档 | 更新时间 |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- |",
+            ]
         )
+        for task in active_tasks:
+            task_id = task.get("task_id", "")
+            blocked = counts.get(task_id, 0)
+            blocked_text = f"{blocked} 个阻塞问题" if blocked else "-"
+            criteria = task.get("acceptance_criteria", [])
+            if isinstance(criteria, list):
+                criteria_text = "<br>".join(criteria)
+            else:
+                criteria_text = str(criteria)
+            lines.append(
+                "| "
+                + " | ".join(
+                    [
+                        escape_cell(task_id),
+                        escape_cell(task.get("status", "")),
+                        escape_cell(task.get("priority", "")),
+                        escape_cell(blocked_text),
+                        escape_cell(task.get("current_next_action", "")),
+                        escape_cell(criteria_text),
+                        escape_cell(link_for(task.get("task_doc", ""))),
+                        escape_cell(task.get("updated_at", "")),
+                    ]
+                )
+                + " |"
+            )
 
     open_questions = [
         question for question in questions.get("questions", []) if question.get("status") == "open"

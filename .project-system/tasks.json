@@ -70,6 +70,25 @@
         "HBV_CAM/results/capture_1280x480/20260704_144725_meta.json",
         "HBV_CAM/results/depth_1280x480/depth_meta.json"
       ]
+    },
+    {
+      "task_id": "HBV_CAM_ROS_SDK",
+      "title": "为 HBV_CAM 双目相机封装 ROS 2 SDK，支持通过 YAML 选择发布双目图像、矫正图像和计算后的深度图，并补充双目标定流程",
+      "status": "ready",
+      "priority": "P0",
+      "task_doc": "HBV_CAM_ROS_SDK/README.md",
+      "acceptance_criteria": [
+        "提供 ROS 2 package 或明确的包目录，复用现有 HBV_CAM UVC/V4L2 最小 SDK",
+        "节点启动时读取 YAML，支持配置设备路径、分辨率、帧率、FOURCC、是否发布左右目、是否发布矫正图、是否计算并发布 disparity/depth",
+        "发布 sensor_msgs/Image 和 CameraInfo；深度图使用标定参数进行矫正后计算，并明确未标定时的降级行为",
+        "提供 launch/config 示例、运行命令、topic 列表和实机验证记录",
+        "补充双目联合标定流程，包括数据采集、内参/畸变、左右外参、极线矫正、YAML 产物和验证指标"
+      ],
+      "current_next_action": "创建 ROS 2 包骨架、YAML 配置 schema 和标定流程文档；先实现左右目 Image+CameraInfo 发布，再接入矫正与 SGBM depth。",
+      "blocked_question_count": 0,
+      "created_at": "2026-07-04",
+      "updated_at": "2026-07-04",
+      "finish_evidence": []
     }
   ]
 }

@@ -7,6 +7,7 @@
 - `.project-system/tasks.json` 是任务结构化事实源。
 - `.project-system/questions.json` 是问题队列的本地缓存。
 - `TODO.md` 和 `FINISH.md` 由 `python3 tools/projectctl.py sync-index` 生成，不作为手动回答区。
+- `TODO.md` 只显示未完成任务；`finished` / `archived` 任务只进入 `FINISH.md`。
 - 每个任务必须有自己的 Markdown 工作记录，例如 `realsense_slam/README.md`。
 - 飞书 Base 是远程协作入口，用于用户在手机或远程环境回答问题；本项目默认使用 `user` 身份操作飞书，使 Base 归属和可见性跟随你的账号。
 
