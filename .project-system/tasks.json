@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "project": "3DV",
+  "tasks": [
+    {
+      "task_id": "realsense_slam",
+      "title": "继续完成基于 RealSense 的 SLAM 配置，目标是在数据集测试后可以直接在当前 RealSense 设备上验证使用算法",
+      "status": "finished",
+      "priority": "P0",
+      "task_doc": "realsense_slam/README.md",
+      "acceptance_criteria": [
+        "RealSense 设备可稳定发布 RGB、depth、infra 和必要 IMU 数据",
+        "至少一个 RGB-D SLAM 方案完成实机验证并保留命令、日志和结果",
+        "至少一个数据集验证流程可复现",
+        "任务文档包含安装、运行、验证、常见问题和未解决风险"
+      ],
+      "current_next_action": "整理剩余验收项，确认是否还需要补充 OpenVINS IMU 权限修复后的实机验证。",
+      "blocked_question_count": 0,
+      "created_at": "2026-07-04",
+      "updated_at": "2026-07-04",
+      "finish_evidence": [
+        "realsense_slam/docs/05_validation_report.md",
+        "realsense_slam/results/realsense_rgbd_topic_check.txt",
+        "realsense_slam/results/rtabmap_validation.txt",
+        "realsense_slam/results/openvins_d435i_validation.txt",
+        "realsense_slam/results/orbslam3_validation.txt"
+      ]
+    },
+    {
+      "task_id": "realsense_depth_estimation",
+      "title": "基于 RealSense 的单目相机部署深度估计网络，并与 RealSense 深度数据对比，验证准确性和鲁棒性",
+      "status": "finished",
+      "priority": "P1",
+      "task_doc": "realsense_depth_estimation/README.md",
+      "acceptance_criteria": [
+        "明确选用的单目深度模型、部署方式和运行环境",
+        "能够读取 RealSense RGB 图像并输出单目深度估计",
+        "能够与 RealSense depth 对齐或采样对比",
+        "输出定量指标、可视化结果和鲁棒性结论"
+      ],
+      "current_next_action": "进入任务前先澄清模型偏好、实时性要求和对比数据采集方式。",
+      "blocked_question_count": 0,
+      "created_at": "2026-07-04",
+      "updated_at": "2026-07-04",
+      "finish_evidence": [
+        "realsense_depth_estimation/results/sample_ros2_pair/meta.json",
+        "realsense_depth_estimation/results/depth_anything_sample/inference_meta.json",
+        "realsense_depth_estimation/results/depth_compare_sample/metrics.json"
+      ]
+    },
+    {
+      "task_id": "HBV_CAM",
+      "title": "为 HBV_CAM 寻找或封装 SDK 接口，完成相机基本操作、双目图像获取和后端深度图计算",
+      "status": "finished",
+      "priority": "P1",
+      "task_doc": "HBV_CAM/README.md",
+      "acceptance_criteria": [
+        "确认 HBV_CAM 型号、接口、系统识别方式和已有资料",
+        "优先验证是否存在可用开源 SDK 或协议资料",
+        "没有现成 SDK 时给出最小可用封装方案",
+        "实现双目图像获取，并记录深度图计算链路和验证结果"
+      ],
+      "current_next_action": "进入任务前先澄清相机型号、连接方式、系统识别信息和是否允许逆向封装。",
+      "blocked_question_count": 0,
+      "created_at": "2026-07-04",
+      "updated_at": "2026-07-04",
+      "finish_evidence": [
+        "HBV_CAM/results/probe_1280x480/probe.json",
+        "HBV_CAM/results/mode_probe.txt",
+        "HBV_CAM/results/capture_1280x480/20260704_144725_meta.json",
+        "HBV_CAM/results/depth_1280x480/depth_meta.json"
+      ]
+    }
+  ]
+}

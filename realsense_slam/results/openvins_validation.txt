@@ -1,0 +1,1 @@
+OpenVINS launch stayed alive for 10s (expected without a bag).

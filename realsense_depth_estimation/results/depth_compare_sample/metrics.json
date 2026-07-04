@@ -1,0 +1,24 @@
+{
+  "prediction": "realsense_depth_estimation/results/depth_anything_sample/relative_depth.npy",
+  "realsense_depth": "realsense_depth_estimation/results/sample_ros2_pair/depth_m.npy",
+  "fit": {
+    "scale": -0.27553711423249044,
+    "shift": 1.8542480398416652,
+    "valid_pixels": 32704
+  },
+  "metrics": {
+    "valid_pixels": 131165,
+    "mae_m": 0.33927503645270113,
+    "rmse_m": 0.5452018383629679,
+    "abs_rel": 0.47906226780381367,
+    "delta_1_25": 0.300339267335036,
+    "delta_1_25_2": 0.6808066176190295,
+    "delta_1_25_3": 0.8351923150230626,
+    "spearman": 0.9588179927030093
+  },
+  "valid_depth_range_m": [
+    0.2,
+    6.0
+  ],
+  "note": "Metric depth is obtained by affine fitting relative monocular output to RealSense depth."
+}

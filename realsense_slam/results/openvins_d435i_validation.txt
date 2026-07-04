@@ -1,0 +1,1 @@
+OpenVINS D435i config launch stayed alive for 10s; waiting for RealSense stereo+IMU topics.

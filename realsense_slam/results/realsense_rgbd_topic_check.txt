@@ -1,0 +1,53 @@
+TOPICS
+/camera/camera/aligned_depth_to_color/camera_info
+/camera/camera/aligned_depth_to_color/image_raw
+/camera/camera/aligned_depth_to_infra1/camera_info
+/camera/camera/aligned_depth_to_infra1/image_raw
+/camera/camera/color/camera_info
+/camera/camera/color/image_raw
+/camera/camera/color/metadata
+/camera/camera/depth/camera_info
+/camera/camera/depth/color/points
+/camera/camera/depth/image_rect_raw
+/camera/camera/depth/metadata
+/camera/camera/extrinsics/depth_to_color
+/camera/camera/extrinsics/depth_to_infra1
+/camera/camera/extrinsics/depth_to_infra2
+/camera/camera/infra1/camera_info
+/camera/camera/infra1/image_rect_raw
+/camera/camera/infra1/metadata
+/camera/camera/infra2/camera_info
+/camera/camera/infra2/image_rect_raw
+/camera/camera/infra2/metadata
+/camera/camera/rgbd
+/tf
+/tf_static
+HZ_COLOR
+average rate: 29.979
+	min: 0.032s max: 0.035s std dev: 0.00053s window: 20
+average rate: 28.547
+	min: 0.032s max: 0.067s std dev: 0.00730s window: 20
+average rate: 29.985
+	min: 0.033s max: 0.034s std dev: 0.00024s window: 20
+average rate: 29.980
+	min: 0.033s max: 0.034s std dev: 0.00014s window: 20
+HZ_DEPTH
+average rate: 28.550
+	min: 0.033s max: 0.065s std dev: 0.00693s window: 20
+average rate: 29.979
+	min: 0.031s max: 0.035s std dev: 0.00067s window: 20
+average rate: 29.844
+	min: 0.032s max: 0.036s std dev: 0.00079s window: 20
+average rate: 28.546
+	min: 0.032s max: 0.067s std dev: 0.00729s window: 20
+HZ_INFRA1
+average rate: 29.972
+	min: 0.033s max: 0.034s std dev: 0.00011s window: 20
+average rate: 29.978
+	min: 0.033s max: 0.034s std dev: 0.00013s window: 20
+average rate: 29.970
+	min: 0.032s max: 0.035s std dev: 0.00058s window: 20
+average rate: 29.971
+	min: 0.032s max: 0.035s std dev: 0.00065s window: 20
+average rate: 29.966
+	min: 0.033s max: 0.034s std dev: 0.00020s window: 20

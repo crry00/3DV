@@ -1,0 +1,29 @@
+%YAML:1.0
+
+cam0:
+  T_imu_cam:
+    - [1.0, 0.0, 0.0, -0.005]
+    - [0.0, 1.0, 0.0, -0.005]
+    - [0.0, 0.0, 1.0, 0.0117]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [383.6207275390625, 383.6207275390625, 319.7635498046875, 233.59091186523438]
+  resolution: [640, 480]
+  rostopic: /camera/camera/infra1/image_rect_raw
+
+cam1:
+  T_imu_cam:
+    - [1.0, 0.0, 0.0, 0.04518]
+    - [0.0, 1.0, 0.0, -0.005]
+    - [0.0, 0.0, 1.0, 0.0117]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [383.6207275390625, 383.6207275390625, 319.7635498046875, 233.59091186523438]
+  resolution: [640, 480]
+  rostopic: /camera/camera/infra2/image_rect_raw

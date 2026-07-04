@@ -1,0 +1,22 @@
+{
+  "model": "/home/robotlab/桌面/3DV/realsense_depth_estimation/models/depth_anything_v2_small.onnx",
+  "image": "realsense_depth_estimation/results/sample_ros2_pair/rgb.png",
+  "input_name": "pixel_values",
+  "input_shape": [
+    "batch_size",
+    "3",
+    "height",
+    "width"
+  ],
+  "input_size": 518,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "elapsed_s": 0.3818500959314406,
+  "output_shape": [
+    480,
+    640
+  ],
+  "output_min": -0.23676225543022156,
+  "output_max": 7.8618340492248535
+}

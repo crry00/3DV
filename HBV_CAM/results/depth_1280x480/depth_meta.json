@@ -1,0 +1,18 @@
+{
+  "left": "HBV_CAM/results/capture_1280x480/20260704_144725_left.png",
+  "right": "HBV_CAM/results/capture_1280x480/20260704_144725_right.png",
+  "left_shape": [
+    480,
+    640,
+    3
+  ],
+  "num_disparities": 128,
+  "block_size": 5,
+  "valid_disparity_pixels": 119076,
+  "valid_disparity_ratio": 0.3876171875,
+  "outputs": {
+    "disparity_npy": "HBV_CAM/results/depth_1280x480/disparity_px.npy",
+    "disparity_color": "HBV_CAM/results/depth_1280x480/disparity_color.png"
+  },
+  "calibration_note": "Metric depth requires calibrated focal length and baseline. Without calibration this output is disparity only."
+}

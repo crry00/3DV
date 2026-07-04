@@ -1,0 +1,19 @@
+{
+  "color_topic": "/camera/camera/color/image_raw",
+  "depth_topic": "/camera/camera/aligned_depth_to_color/image_raw",
+  "color_stamp": 1783147800.8305757,
+  "depth_stamp": 1783147800.8305757,
+  "timestamp_delta_s": 0.0,
+  "color_shape": [
+    480,
+    640,
+    3
+  ],
+  "depth_shape": [
+    480,
+    640
+  ],
+  "depth_encoding": "16UC1",
+  "color_encoding": "rgb8",
+  "depth_unit_assumption": "uint16 millimeters or float meters"
+}

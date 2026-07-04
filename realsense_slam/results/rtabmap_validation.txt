@@ -1,0 +1,1 @@
+RTAB-Map live launch produced /rtabmap/odom topic.

@@ -1,0 +1,4 @@
+MJPG 1280 480 opened True read True shape (480, 1280, 3) got (1280, 480, 30.0, 1196444237)
+MJPG 2560 720 opened True read True shape (720, 2560, 3) got (2560, 720, 30.0, 1196444237)
+MJPG 2160 1080 opened True read True shape (1080, 2160, 3) got (2160, 1080, 30.0, 1196444237)
+YUYV 1280 480 opened True read True shape (480, 1280, 3) got (1280, 480, 10.0, 1448695129)

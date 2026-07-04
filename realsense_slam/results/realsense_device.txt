@@ -1,0 +1,20 @@
+ 19/05 20:07:38,278 ERROR [133977123137408] (context.cpp:41) No valid configuration file found at : /home/robotlab/.realsense-config.json loading defaults
+Device Name                   Serial Number       Firmware Version
+Intel RealSense D435I         148522071280        5.17.0.10
+Device info:
+    Name                          : 	Intel RealSense D435I
+    Serial Number                 : 	148522071280
+    Firmware Version              : 	5.17.0.10
+    Recommended Firmware Version  : 	5.17.0.10
+    Physical Port                 : 	/sys/devices/pci0000:00/0000:00:14.0/usb2/2-1/2-1:1.0/video4linux/video6
+    Debug Op Code                 : 	15
+    Advanced Mode                 : 	YES
+    Product Id                    : 	0B3A
+    Camera Locked                 : 	YES
+    Usb Type Descriptor           : 	3.2
+    Product Line                  : 	D400
+    Asic Serial Number            : 	150423060069
+    Firmware Update Id            : 	150423060069
+    Dfu Device Path               :
+    Connection Type               : 	USB
+    Imu Type                      : 	BMI085
