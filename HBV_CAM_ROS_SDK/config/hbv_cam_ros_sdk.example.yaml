@@ -1,5 +1,7 @@
 hbv_cam_ros_sdk:
   ros__parameters:
+    repo_root: ""
+
     camera:
       device: "/dev/v4l/by-id/usb-STYT_241029_K_USB_Camera_01.00.00-video-index0"
       width: 1280
@@ -13,10 +15,10 @@ hbv_cam_ros_sdk:
     publish:
       raw_left: true
       raw_right: true
-      rectified_left: true
-      rectified_right: true
-      disparity: true
-      depth: true
+      rectified_left: false
+      rectified_right: false
+      disparity: false
+      depth: false
       point_cloud: false
 
     topics:
@@ -33,6 +35,8 @@ hbv_cam_ros_sdk:
       stereo_yaml: "HBV_CAM_ROS_SDK/config/hbv_stereo_calibration.yaml"
       require_calibration_for_depth: true
       publish_raw_without_calibration: true
+      allow_unrectified_disparity: false
+      allow_unrectified_depth: false
 
     stereo_depth:
       method: "sgbm"
@@ -44,4 +48,5 @@ hbv_cam_ros_sdk:
       speckle_range: 2
       depth_min_m: 0.2
       depth_max_m: 10.0
-
+      focal_px: 0.0
+      baseline_m: 0.0

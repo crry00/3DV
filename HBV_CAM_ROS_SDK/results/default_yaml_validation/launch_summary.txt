@@ -1,0 +1,5 @@
+[INFO] [launch]: All log files can be found below /home/robotlab/.ros/log/2026-07-04-16-04-37-008117-robotlab-OMEN-3871003
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [hbv_cam_node-1]: process started with pid [3871090]
+[hbv_cam_node-1] [WARN] [1783152277.649204171] [hbv_cam_ros_sdk]: Stereo calibration YAML not found: /home/robotlab/桌面/3DV/HBV_CAM_ROS_SDK/config/hbv_stereo_calibration.yaml
+[hbv_cam_node-1] [INFO] [1783152278.188276330] [hbv_cam_ros_sdk]: Opened HBV camera at /dev/v4l/by-id/usb-STYT_241029_K_USB_Camera_01.00.00-video-index0, actual={'width': 1280, 'height': 480, 'fps': 30.0, 'fourcc': 'MJPG'}, repo_root=/home/robotlab/桌面/3DV

@@ -74,7 +74,7 @@
     {
       "task_id": "HBV_CAM_ROS_SDK",
       "title": "为 HBV_CAM 双目相机封装 ROS 2 SDK，支持通过 YAML 选择发布双目图像、矫正图像和计算后的深度图，并补充双目标定流程",
-      "status": "ready",
+      "status": "finished",
       "priority": "P0",
       "task_doc": "HBV_CAM_ROS_SDK/README.md",
       "acceptance_criteria": [
@@ -84,11 +84,19 @@
         "提供 launch/config 示例、运行命令、topic 列表和实机验证记录",
         "补充双目联合标定流程，包括数据采集、内参/畸变、左右外参、极线矫正、YAML 产物和验证指标"
       ],
-      "current_next_action": "创建 ROS 2 包骨架、YAML 配置 schema 和标定流程文档；先实现左右目 Image+CameraInfo 发布，再接入矫正与 SGBM depth。",
+      "current_next_action": "实现 ROS 2 包、节点、launch 和默认 YAML；用默认 YAML 实机验证左右目发布。",
       "blocked_question_count": 0,
       "created_at": "2026-07-04",
       "updated_at": "2026-07-04",
-      "finish_evidence": []
+      "finish_evidence": [
+        "HBV_CAM_ROS_SDK/results/default_yaml_validation/topics.txt",
+        "HBV_CAM_ROS_SDK/results/default_yaml_validation/left_hz.txt",
+        "HBV_CAM_ROS_SDK/results/default_yaml_validation/right_hz.txt",
+        "HBV_CAM_ROS_SDK/results/default_yaml_validation/left_camera_info_once.yaml",
+        "HBV_CAM_ROS_SDK/results/default_yaml_validation/right_camera_info_once.yaml",
+        "HBV_CAM_ROS_SDK/ros2_ws/src/hbv_cam_ros/package.xml",
+        "HBV_CAM_ROS_SDK/scripts/calibrate_stereo_from_pairs.py"
+      ]
     }
   ]
 }

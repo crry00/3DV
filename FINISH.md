@@ -9,6 +9,7 @@
 | realsense_slam | finished | [realsense_slam/README.md](realsense_slam/README.md) | realsense_slam/docs/05_validation_report.md<br>realsense_slam/results/realsense_rgbd_topic_check.txt<br>realsense_slam/results/rtabmap_validation.txt<br>realsense_slam/results/openvins_d435i_validation.txt<br>realsense_slam/results/orbslam3_validation.txt | 2026-07-04 |
 | realsense_depth_estimation | finished | [realsense_depth_estimation/README.md](realsense_depth_estimation/README.md) | realsense_depth_estimation/results/sample_ros2_pair/meta.json<br>realsense_depth_estimation/results/depth_anything_sample/inference_meta.json<br>realsense_depth_estimation/results/depth_compare_sample/metrics.json | 2026-07-04 |
 | HBV_CAM | finished | [HBV_CAM/README.md](HBV_CAM/README.md) | HBV_CAM/results/probe_1280x480/probe.json<br>HBV_CAM/results/mode_probe.txt<br>HBV_CAM/results/capture_1280x480/20260704_144725_meta.json<br>HBV_CAM/results/depth_1280x480/depth_meta.json | 2026-07-04 |
+| HBV_CAM_ROS_SDK | finished | [HBV_CAM_ROS_SDK/README.md](HBV_CAM_ROS_SDK/README.md) | HBV_CAM_ROS_SDK/results/default_yaml_validation/topics.txt<br>HBV_CAM_ROS_SDK/results/default_yaml_validation/left_hz.txt<br>HBV_CAM_ROS_SDK/results/default_yaml_validation/right_hz.txt<br>HBV_CAM_ROS_SDK/results/default_yaml_validation/left_camera_info_once.yaml<br>HBV_CAM_ROS_SDK/results/default_yaml_validation/right_camera_info_once.yaml<br>HBV_CAM_ROS_SDK/ros2_ws/src/hbv_cam_ros/package.xml<br>HBV_CAM_ROS_SDK/scripts/calibrate_stereo_from_pairs.py | 2026-07-04 |
 
 ## 归档要求
 

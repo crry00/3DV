@@ -21,11 +21,11 @@
 
 ## 当前计划
 
-- 创建 ROS 2 Python package，建议包名 `hbv_cam_ros`，节点名 `hbv_cam_node`。
-- 复用 `HBV_CAM/hbv_cam_sdk.py` 的 UVC/V4L2 打开、左右目拆帧和 SGBM 视差能力，避免重新写相机底层访问。
-- 先实现 raw left/right `sensor_msgs/Image` 发布，再实现 `CameraInfo`、rectified left/right、disparity/depth。
-- 配置入口使用 `config/hbv_cam_ros_sdk.example.yaml` 的字段，后续实现时可以直接复制为默认配置。
-- 标定流程按 `docs/stereo_calibration_workflow.md` 执行，标定产物输出为统一 stereo YAML。
+- 已创建 ROS 2 Python package：`HBV_CAM_ROS_SDK/ros2_ws/src/hbv_cam_ros`。
+- 已复用 `HBV_CAM/hbv_cam_sdk.py` 的 UVC/V4L2 打开、左右目拆帧和 SGBM 视差能力。
+- 已实现默认 YAML 下 raw left/right `sensor_msgs/Image` 与 `CameraInfo` 发布。
+- 已实现有标定 YAML 时的 rectified left/right、disparity/depth 发布逻辑；没有标定时默认禁用 depth。
+- 已补充联合标定 SOP 和 OpenCV 标定脚本。
 
 ## ROS SDK 设计要求
 
@@ -73,24 +73,146 @@
 
 详细 SOP 见 `docs/stereo_calibration_workflow.md`。
 
+## 构建与默认运行
+
+从仓库根目录执行：
+
+```bash
+cd /home/robotlab/桌面/3DV
+source /opt/ros/jazzy/setup.bash
+cd HBV_CAM_ROS_SDK/ros2_ws
+colcon build --packages-select hbv_cam_ros --symlink-install
+source install/setup.bash
+cd /home/robotlab/桌面/3DV
+ros2 launch hbv_cam_ros hbv_cam.launch.py \
+  config:=/home/robotlab/桌面/3DV/HBV_CAM_ROS_SDK/config/hbv_cam_ros_sdk.example.yaml
+```
+
+默认 YAML 是安全配置：
+
+- 发布 `/hbv_cam/left/image_raw`
+- 发布 `/hbv_cam/right/image_raw`
+- 发布 `/hbv_cam/left/camera_info`
+- 发布 `/hbv_cam/right/camera_info`
+- 不发布 rectified/disparity/depth，因为当前还没有 `hbv_stereo_calibration.yaml`
+
+默认 YAML 验证脚本：
+
+```bash
+HBV_CAM_ROS_SDK/scripts/validate_default_yaml.sh \
+  HBV_CAM_ROS_SDK/results/default_yaml_validation
+```
+
+标定完成后，把 `config/hbv_cam_ros_sdk.example.yaml` 中这些开关改成 true：
+
+```yaml
+publish:
+  rectified_left: true
+  rectified_right: true
+  disparity: true
+  depth: true
+calibration:
+  stereo_yaml: "HBV_CAM_ROS_SDK/config/hbv_stereo_calibration.yaml"
+  require_calibration_for_depth: true
+```
+
+然后重新 launch。节点会读取 `R1/R2/P1/P2/Q`，先矫正左右图，再计算 SGBM disparity 和 `32FC1` 米制 depth。
+
+## 标定脚本
+
+采集标定数据：
+
+```bash
+python3 HBV_CAM_ROS_SDK/scripts/capture_calibration_dataset.py \
+  --count 50 \
+  --interval 1.0 \
+  --pattern-cols 9 \
+  --pattern-rows 6 \
+  --square-size-m 0.025 \
+  --out-dir HBV_CAM_ROS_SDK/calibration/datasets/latest
+```
+
+联合标定并导出 SDK YAML：
+
+```bash
+python3 HBV_CAM_ROS_SDK/scripts/calibrate_stereo_from_pairs.py \
+  --left-dir HBV_CAM_ROS_SDK/calibration/datasets/latest/left \
+  --right-dir HBV_CAM_ROS_SDK/calibration/datasets/latest/right \
+  --pattern-cols 9 \
+  --pattern-rows 6 \
+  --square-size-m 0.025 \
+  --output HBV_CAM_ROS_SDK/config/hbv_stereo_calibration.yaml \
+  --report HBV_CAM_ROS_SDK/results/stereo_calibration_report.json
+```
+
 ## 执行记录
 
 - 2026-07-04：创建任务条目，状态设为 `ready`。
 - 2026-07-04：新增 `config/hbv_cam_ros_sdk.example.yaml`，定义 ROS SDK 目标配置 schema。
 - 2026-07-04：新增 `docs/stereo_calibration_workflow.md`，说明双目联合标定流程、YAML 产物和验证指标。
+- 2026-07-04：实现 ROS 2 package `hbv_cam_ros`，包含 `hbv_cam_node`、launch、包内默认 YAML、标定 YAML 解析和 CameraInfo 发布。
+- 2026-07-04：实现默认 YAML 实机验证脚本 `scripts/validate_default_yaml.sh`。
+- 2026-07-04：实现标定采集脚本 `scripts/capture_calibration_dataset.py` 和 OpenCV 联合标定脚本 `scripts/calibrate_stereo_from_pairs.py`。
 
 ## 验证结果
 
-- 待验证
+- Python 编译：
+
+```bash
+python3 -m py_compile \
+  HBV_CAM_ROS_SDK/ros2_ws/src/hbv_cam_ros/hbv_cam_ros/*.py \
+  HBV_CAM_ROS_SDK/scripts/*.py \
+  HBV_CAM/hbv_cam_sdk.py
+```
+
+结果：通过。
+
+- ROS 2 包构建：
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd HBV_CAM_ROS_SDK/ros2_ws
+colcon build --packages-select hbv_cam_ros --symlink-install
+```
+
+结果：通过，`1 package finished`。
+
+- 默认 YAML 实机验证：
+
+```bash
+HBV_CAM_ROS_SDK/scripts/validate_default_yaml.sh \
+  HBV_CAM_ROS_SDK/results/default_yaml_validation
+```
+
+结果：通过。节点打开 `/dev/v4l/by-id/usb-STYT_241029_K_USB_Camera_01.00.00-video-index0`，实际参数为 `1280x480 MJPG@30`。发布 topic 包含：
+
+- `/hbv_cam/left/image_raw`
+- `/hbv_cam/right/image_raw`
+- `/hbv_cam/left/camera_info`
+- `/hbv_cam/right/camera_info`
+
+`CameraInfo` 当前宽高为 `640x480`，未标定时内参矩阵为空/零值，符合安全降级策略。左右图像 `topic hz` 在本次验证中约 `15 Hz`，低于 UVC 报告的 `30 FPS`，需要后续单独排查 ROS 发布/读取循环和设备实际输出节奏。
 
 ## 复现与交付物
 
 - `config/hbv_cam_ros_sdk.example.yaml`
 - `docs/stereo_calibration_workflow.md`
+- `ros2_ws/src/hbv_cam_ros`
+- `scripts/validate_default_yaml.sh`
+- `scripts/capture_calibration_dataset.py`
+- `scripts/calibrate_stereo_from_pairs.py`
+- `results/default_yaml_validation/launch_summary.txt`
+- `results/default_yaml_validation/topics.txt`
+- `results/default_yaml_validation/left_hz.txt`
+- `results/default_yaml_validation/right_hz.txt`
+- `results/default_yaml_validation/left_camera_info_once.yaml`
+- `results/default_yaml_validation/right_camera_info_once.yaml`
 
 ## 完成总结
 
-- 待任务完成时补充
+### 2026-07-04
+
+完成 HBV_CAM ROS 2 SDK 第一版：默认 YAML 可实机发布左右目 raw 图和 CameraInfo；已实现标定 YAML 解析、矫正图、SGBM disparity/depth 发布路径和联合标定采集/求解脚本。可靠米制 depth 仍需要实际采集标定板数据生成 hbv_stereo_calibration.yaml 后验证。
 
 ## 决策记录
 
@@ -99,6 +221,6 @@
 
 ## 遗留问题
 
-- 需要实现 ROS 2 package。
 - 需要实际采集标定板数据并生成 `hbv_stereo_calibration.yaml`。
-- 需要实机验证 topic、帧率、CameraInfo、depth 数值尺度和标定质量指标。
+- 需要标定后实机验证 rectified/disparity/depth topic、depth 数值尺度和标定质量指标。
+- 默认 YAML 下图像发布约 `15 Hz`，后续如果需要满 `30 FPS`，要排查 OpenCV V4L2 读取、ROS Python 发布频率和 USB 带宽。

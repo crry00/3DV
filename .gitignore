@@ -9,6 +9,9 @@ realsense_depth_estimation/results/**/*.png
 realsense_depth_estimation/results/**/*.npy
 HBV_CAM/results/**/*.png
 HBV_CAM/results/**/*.npy
+HBV_CAM_ROS_SDK/ros2_ws/build/
+HBV_CAM_ROS_SDK/ros2_ws/install/
+HBV_CAM_ROS_SDK/ros2_ws/log/
 **/__pycache__/
 *.pyc
 *.log
