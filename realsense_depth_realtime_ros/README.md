@@ -43,7 +43,8 @@ cd /home/robotlab/桌面/3DV
 source realsense_slam/scripts/env.sh
 cd realsense_depth_realtime_ros/ros2_ws
 colcon build --packages-select mono_depth_ros --symlink-install
-source install/setup.bash
+cd /home/robotlab/桌面/3DV
+source realsense_depth_realtime_ros/scripts/env.sh
 ```
 
 下载默认模型：
@@ -80,8 +81,7 @@ ros2 launch realsense2_camera rs_launch.py \
 
 ```bash
 cd /home/robotlab/桌面/3DV
-source realsense_slam/scripts/env.sh
-source realsense_depth_realtime_ros/ros2_ws/install/setup.bash
+source realsense_depth_realtime_ros/scripts/env.sh
 ros2 launch mono_depth_ros mono_depth.launch.py \
   config:=/home/robotlab/桌面/3DV/realsense_depth_realtime_ros/config/mono_depth.small.yaml
 ```
